@@ -1,11 +1,13 @@
 # Demand forecasting for border retail with ML and parallel computing
 
+[![Tests](https://github.com/ImSebass/Sistema-prediccion/actions/workflows/tests.yml/badge.svg)](https://github.com/ImSebass/Sistema-prediccion/actions/workflows/tests.yml)
+
 **Forecasting engine for product-level demand in small retailers of Cúcuta (Colombia), combining statistical and deep-learning models with OpenMP, MPI and CUDA.**
 
 Final project for *167411 – Fundamentos de Computación Paralela y Distribuida*, Universidad de Pamplona.
 Authors: Asly Valentina Acuña Palencia · Juan Sebastián Cárdenas Acevedo · Julio Sebastián Carrillo Reyes.
 
-> Versión en español: [README.es.md](README.es.md) · Detailed technical guide (Spanish): [02_Codigo/README.md](02_Codigo/README.md)
+> Versión en español: [README.md](README.md) · Detailed technical guide (Spanish): [02_Codigo/README.md](02_Codigo/README.md)
 
 > **Synthetic data.** No real point-of-sale exports were available. `02_Codigo/src/pronostico/datos/generador_sintetico.py` generates 5 stores, 1,280 products and 30 months (about 3.3 M ticket lines) calibrated to the border context: paydays, bonuses, Colombian holidays, school season, exchange-rate shocks and intermittent demand. All results below come from that synthetic data.
 
