@@ -1,0 +1,24 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    defaults:
+      run:
+        working-directory: 02_Codigo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # Las 11 pruebas no necesitan PyTorch, Prophet ni OpenMPI; el kernel OpenMP se compila con el gcc del runner.
+      - run: pip install numpy pandas pyarrow scipy statsmodels pyyaml pytest
+      - run: PYTHONPATH=src pytest -q
