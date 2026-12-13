@@ -1,6 +1,6 @@
 # Sistema de Predicción de Demanda para el Comercio Minorista Fronterizo mediante Machine Learning y Cómputo Paralelo
 
-> English version: [README.md](README.md)
+> English version: [README.en.md](README.en.md)
 
 Proyecto final de **167411 – Fundamentos de Computación Paralela y Distribuida**, Universidad de Pamplona.
 
