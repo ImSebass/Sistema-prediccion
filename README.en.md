@@ -46,18 +46,17 @@ flowchart LR
 | OpenMP feature kernel in C (1,280 series, median) | 1.80 s | 0.87 s |
 | MPI ETL (median) | 8.46 s | 4.55 s |
 
-Forecast accuracy (`02_Codigo/resultados/precision/tabla_precision.csv`): the global LSTM had the lowest WAPE (0.517) against 0.705 for the seasonal naive baseline. Cluster (4 nodes) and GPU measurements were not run; `scripts/run_all.sh` reproduces them with `HOSTFILE` and `NP`.
+Forecast accuracy (`02_Codigo/resultados/precision/tabla_precision.csv`): the global LSTM had the lowest WAPE (0.517) against 0.705 for the seasonal naive baseline. An additional OpenMP run with up to 8 threads is in `02_Codigo/resultados/corridas/`. Cluster (4 nodes) and GPU measurements were not run; `scripts/run_all.sh` reproduces them with `HOSTFILE` and `NP`.
 
 ## Run it
 
-Requires Python 3.11+ and OpenMPI.
+Requires Linux (or WSL2), Python 3.11+, gcc and OpenMPI.
 
 ```bash
 cd 02_Codigo
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-PYTHONPATH=src pytest -q          # 11 tests
-bash scripts/run_all.sh           # full pipeline on the local machine
+bash scripts/00_instalar_linux.sh # .venv, dependencies, OpenMP kernel and 11 tests (--cpu: PyTorch without CUDA)
+source .venv/bin/activate && export PYTHONPATH=src
+bash scripts/run_all.sh           # full pipeline; overwrites the published files in resultados/ and figuras/
 ```
 
 With Docker and a GPU: `docker build -f docker/Dockerfile -t pronostico . && docker run --gpus all pronostico`.
@@ -68,10 +67,10 @@ Web dashboard: open `02_Codigo/plataforma/dist/DemandAI.html` (works offline), o
 
 | Folder | Contents |
 |---|---|
-| `01_Documento/` | IEEE paper, versions V1 and V2 |
+| `01_Documento/` | IEEE paper (current: V3; V1 and V2 in `versiones_anteriores/`) |
 | `02_Codigo/` | Source, pipeline scripts 01–14, tests, Dockerfile, results, figures, DemandAI platform |
-| `03_Documentacion/` | User and installation manuals, AI-use statement |
-| `04_Presentacion/` | Defense slides |
+| `03_Documentacion/` | User and installation manuals, system guide, letters, AI-use statement |
+| `04_Presentacion/` | Defense slides (current: V3) |
 
 ## Stack
 

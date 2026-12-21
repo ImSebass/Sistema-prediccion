@@ -33,9 +33,12 @@ src/pronostico/
   inventario/               simulación de política (R, S)
   benchmark/                protocolo de medición, Amdahl, Gustafson, Karp–Flatt
   visualizacion/            estilo de figuras, tablero HTML de alertas y exportador de la plataforma web
-scripts/                    01…12: pipeline completo (ver run_all.sh)
+scripts/                    00: instalación en Linux; 01…14: pipeline completo (ver run_all.sh)
 tests/                      pruebas unitarias (pytest)
-resultados/                 JSON/CSV de benchmarks, precisión, inventario, producción; tablero de alertas
+datos/                      exógenas y demanda procesada (el POS crudo se regenera con el script 01)
+resultados/                 cifras del artículo: benchmark, eda, precision, inventario, produccion, clustering
+  corridas/                 mediciones en otros equipos (no se usan en el artículo)
+  registros/                salida de consola de las corridas del artículo
 plataforma/                 plataforma web DemandAI (src/ y dist/DemandAI.html autocontenido)
 figuras/                    figuras del artículo (300 ppp)
 docker/Dockerfile           imagen CUDA + OpenMPI + Python
@@ -44,8 +47,16 @@ config/nodos_ejemplo.txt    hostfile para el clúster de 4 nodos
 
 ## Instalación
 
+En Linux, un solo paso (`--cpu` sin GPU NVIDIA, `--ligero` solo para pruebas y plataforma web):
+
 ```bash
-python -m venv .venv && source .venv/bin/activate
+bash scripts/00_instalar_linux.sh
+```
+
+O manualmente:
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt          # requiere OpenMPI instalado (o: pip install openmpi)
 gcc -O3 -march=native -fopenmp -shared -fPIC src/pronostico/features/kernel_omp.c \
     -o src/pronostico/features/libkernel_omp.so -lm   # (se compila solo si falta)
@@ -55,6 +66,10 @@ PYTHONPATH=src pytest -q                 # 11 pruebas
 Con Docker y GPU: `docker build -f docker/Dockerfile -t pronostico . && docker run --gpus all pronostico`.
 
 ## Ejecución
+
+> `run_all.sh` sobrescribe `resultados/` y `figuras/` (las cifras del artículo). Además, `03b_modelos_locales.sh`
+> reutiliza los puntos de control `resultados/precision/locales_<modelo>.pkl` del repositorio: bórrelos si quiere
+> reajustar esos modelos desde cero.
 
 ```bash
 bash scripts/run_all.sh                         # todo el pipeline en la máquina local

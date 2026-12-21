@@ -1,3 +1,17 @@
+# Finales de línea LF en todos los sistemas: los .sh con CRLF no se ejecutan en Linux.
+* text=auto eol=lf
+
+# Binarios
+*.docx    binary
+*.pptx    binary
+*.pdf     binary
+*.png     binary
+*.woff2   binary
+*.parquet binary
+*.npy     binary
+*.pkl     binary
+
+# Archivos generados: no cuentan para las estadísticas de lenguaje de GitHub
 02_Codigo/plataforma/dist/** linguist-generated
-02_Codigo/resultados/**/*.html linguist-generated
 02_Codigo/plataforma/datos/** linguist-generated
+02_Codigo/resultados/**/*.html linguist-generated

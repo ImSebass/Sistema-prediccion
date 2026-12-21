@@ -1,4 +1,16 @@
+# Entornos y secretos
 .venv/
+venv/
+.env
+
+# Python y pruebas
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Sistema operativo, OneDrive y Office
 .DS_Store
 Thumbs.db
+desktop.ini
 ~$*
+.~lock.*#
