@@ -1,8 +1,8 @@
-__pycache__/
-*.pyc
+# Kernel OpenMP: se compila en cada equipo (-march=native), no se comparte
 *.so
 *.dll
-.pytest_cache/
-# POS crudo sintético (≈71 MB): se regenera de forma determinista con scripts/01_generar_datos.py
+
+# POS crudo sintético (≈71 MB): se regenera con scripts/01_generar_datos.py
 datos/crudos/
+
 logs/

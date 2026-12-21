@@ -5,7 +5,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONWARNINGS=ignore
 NP=${NP:-$(getconf _NPROCESSORS_ONLN)}
+# Sin hostfile, OpenMPI solo admite un proceso por núcleo físico: --oversubscribe permite usar todos los hilos.
 EXTRA=${HOSTFILE:+--hostfile $HOSTFILE}
+EXTRA=${EXTRA:---oversubscribe}
 MPI="mpirun --allow-run-as-root --mca osc ^ucx $EXTRA -np $NP"
 
 python scripts/01_generar_datos.py                       # OE1: datos sintéticos

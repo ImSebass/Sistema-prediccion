@@ -19,6 +19,7 @@ import pickle
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(RAIZ, "src"))
@@ -37,9 +38,17 @@ if HOSTFILE:
     MPIRUN += ["--hostfile", HOSTFILE]
 
 
+def nucleos_fisicos():
+    hermanos = Path("/sys/devices/system/cpu").glob("cpu[0-9]*/topology/thread_siblings_list")
+    return len({f.read_text() for f in hermanos}) or os.cpu_count() or 1
+
+
 def lanzar(p, args, opciones_mpi=()):
+    # OpenMPI admite un proceso por núcleo físico; --oversubscribe permite más (hyper-threading), pero deja de fijar
+    # los procesos a núcleos: solo se usa cuando hace falta, para no alterar las demás mediciones.
+    extra = ["--oversubscribe"] if not HOSTFILE and p > nucleos_fisicos() else []
     t = time.perf_counter()
-    r = subprocess.run(MPIRUN + list(opciones_mpi) + ["-np", str(p), sys.executable, "-W", "ignore"] + args,
+    r = subprocess.run(MPIRUN + extra + list(opciones_mpi) + ["-np", str(p), sys.executable, "-W", "ignore"] + args,
                        capture_output=True, text=True, env=ENV, cwd=RAIZ)
     pared = time.perf_counter() - t
     linea = [l for l in r.stdout.splitlines() if l.startswith("{")]

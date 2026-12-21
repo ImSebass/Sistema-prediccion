@@ -1,0 +1,9 @@
+.venv/
+.vscode/
+.pytest_cache/
+**/__pycache__/
+# El kernel se compila dentro de la imagen
+**/*.so
+**/*.dll
+# Se regenera con scripts/01_generar_datos.py
+datos/crudos/

@@ -1,0 +1,14 @@
+{
+  "lineas": 3280704,
+  "duplicados": 16092,
+  "sku_invalidos": 6497,
+  "devoluciones": 9737,
+  "precios_imputados": 13020,
+  "clientes_anonimizados": 974290,
+  "procesos": 2,
+  "t_total": 19.874408401999972,
+  "t_comp_max": 17.26987627799997,
+  "t_comp_min": 16.120996021999986,
+  "desbalance": 1.0344070153566465,
+  "t_comunicacion": 1.8365565290000632
+}

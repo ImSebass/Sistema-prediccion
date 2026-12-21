@@ -4,8 +4,10 @@ El proyecto se presenta en dos asignaturas: Fundamentos de Computación Paralela
 y Sistemas Inteligentes (solo el expositor). Esta versión agrega los temas de Sistemas Inteligentes sin quitar
 nada del contenido de paralelismo.
 
-- Presentación nueva: `Presentacion_Proyecto_Final_V2.pptx` (20 diapositivas; la original queda intacta).
-- Artículo nuevo: `01_Documento/Proyecto_FinalV3_Acuna_Cardenas_Carrillo.docx` y su `.pdf` (V2 queda intacta).
+- Presentación nueva: `versiones_anteriores/Presentacion_Proyecto_Final_V2.pptx` (20 diapositivas; la original es `versiones_anteriores/Presentacion_Proyecto_Final_V1.pptx`).
+- Artículo nuevo: `01_Documento/Proyecto_FinalV3_Acuna_Cardenas_Carrillo.docx` y su `.pdf` (V2 queda en `01_Documento/versiones_anteriores/`).
+- Los números de diapositiva de este documento corresponden a la V2. La vigente es
+  `Presentacion_Proyecto_Final_V3.pptx` (24 diapositivas), que agrega el Abstract y las de la plataforma DemandAI.
 - Todas las diapositivas nuevas tienen notas del orador con el guion.
 
 ## Temas del programa y dónde quedan
